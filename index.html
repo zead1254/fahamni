@@ -29,29 +29,45 @@ footer{padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#ff
 .link{background:none;color:var(--bl);font-size:13px}
 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:20px;margin-left:6px;vertical-align:middle}
 #gate{position:fixed;inset:0;z-index:5;background:#fff;display:flex;padding:16px;overflow:auto}#inst{position:fixed;bottom:12px;inset-inline:12px;z-index:9;background:#fff;border:2px solid var(--or);border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center;max-width:500px;margin:auto}
-</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1565d8"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
-<div id="inst" hidden><b>📲 نزّل فهمني كتطبيق</b><button class="pri" id="ib">تثبيت</button></div>
-<div id="gate" hidden><div class="card"><h1>🔔</h1><p id="gm"></p><button class="pri" id="gb">تفعيل الإشعارات</button><button id="gi">تثبيت التطبيق</button><button id="go2" class="link">خروج</button></div></div>
-<div class="center" id="auth"><div class="card"><h1>فهم<span style="color:var(--or)">ني</span></h1><p class="mu" id="hint">اسأل وجاوب مع زمايلك من غير ما حد من الأعضاء يعرفك</p>
-<input id="name" placeholder="الاسم (مش هيظهر للأعضاء)">
+#setup{position:fixed;inset:0;z-index:8;background:#fff;display:flex;padding:16px;overflow:auto}.logo{width:96px;height:96px;border-radius:24px;margin:auto}#st{padding:6px 12px;justify-content:space-between;align-items:center;font-size:13px;background:#fff3e8}#st.on{background:#e8f7ec}
+.ic{overflow:hidden;width:38px!important;height:38px!important}.sex{display:flex;gap:8px}.sex button{flex:1;border:2px solid transparent}.sex .sel{border-color:var(--bl);background:#dcebff}#pick{position:fixed;inset:0;z-index:4;background:#fff;display:flex;padding:16px}#gbtn{display:flex;justify-content:center}
+.by{font-size:11px;color:var(--mu);letter-spacing:.5px;direction:ltr;display:inline-block}.by b{color:var(--or)}header .by,header .by b{color:#ffd9b0}
+#auth,#setup{background:radial-gradient(at 0 0,#dbeafe,transparent 55%),radial-gradient(at 100% 100%,#ffedd5,transparent 55%),#fff}
+.card{border-radius:28px;padding:30px 26px;box-shadow:0 24px 70px #1e40af26}.card input{border:1.5px solid #dbe6f7;background:#f8faff}.card input:focus{border-color:var(--bl);outline:0;box-shadow:0 0 0 4px #1565d81f}
+.pri{box-shadow:0 8px 20px #f97316459;transition:transform .15s}.pri:active{transform:scale(.97)}
+header{background:linear-gradient(120deg,#1d4ed8,#312e81)!important;box-shadow:0 4px 18px #1e3a8a40;z-index:1}header button{font-size:12px;padding:6px 10px}
+.m{border:1px solid #e6edf8;box-shadow:0 3px 12px #1e3a8a12}.m.me{background:linear-gradient(135deg,#e0edff,#d3e4ff);border-color:#c7dcff}.ic{box-shadow:0 2px 8px #1e3a8a33;border:2px solid #fff}textarea{border:1.5px solid #dbe6f7;border-radius:22px}footer{box-shadow:0 -4px 18px #1e3a8a12}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1565d8"><link rel="apple-touch-icon" href="icon4-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
+<div id="pick" hidden><div class="card"><p>اختار شخصيتك</p><div class="sex"><button data-g="m">👦 ولد</button><button data-g="f">👧 بنت</button></div></div></div>
+<div id="setup" hidden><div class="card"><img src="icon4-192.png" class="logo" alt=""><h1>فهمني</h1><p id="sm">الخطوة 1: نزّل التطبيق على تليفونك</p><button class="pri" id="ib">📲 تنزيل التطبيق</button><button class="link" id="skip">نزّلته بالفعل — ادخل</button><div class="by">Designed by <b>The Boss</b></div></div></div>
+<div id="gate" hidden><div class="card"><h1>🔔</h1><p id="gm"></p><button class="pri" id="gb">تفعيل الإشعارات</button><button id="go2" class="link">خروج</button></div></div>
+<div class="center" id="auth"><div class="card"><img src="icon4-192.png" class="logo" alt=""><h1>فهم<span style="color:var(--or)">ني</span></h1><p class="mu" id="hint">اسأل، ساعد زملاءك، وتعلّموا معاً بدون أن يعرفك الأعضاء</p>
+<input id="name" placeholder="الاسم (مش هيظهر للأعضاء)"><div class="sex" id="sex"><button data-g="m">👦 ولد</button><button data-g="f">👧 بنت</button></div>
 <input id="phone" placeholder="رقم التليفون" dir="ltr">
 <input id="pass" type="password" placeholder="كلمة السر (6 على الأقل)" dir="ltr">
-<button class="pri" id="go"></button><button id="sw"></button><button class="link" id="adm"></button><div class="err" id="err"></div>
-<small>الأعضاء مش بيشوفوا اسمك ولا رقمك. المشرف بس يقدر يعرف صاحب الرسالة لمنع الإساءة.</small></div></div>
-<div class="app" id="app" hidden><header><div><b>فهمني</b><br><small id="sub"></small></div><button id="mem">الأعضاء</button><button id="out">خروج</button></header>
-<div id="list"></div>
-<footer><div id="rep" class="q" hidden><span id="rt"></span><button id="x">✕</button></div><div class="row" style="flex-wrap:nowrap"><textarea id="box" maxlength="2000" placeholder="اكتب سؤالك أو إجابتك…"></textarea><button class="pri" id="send">إرسال</button></div><div class="err" id="serr"></div></footer></div>
+<button class="pri" id="go"></button><button id="sw"></button><button class="link" id="adm"></button><div id="gbtn"></div><div class="err" id="err"></div>
+<small>اسمك وإيميلك لا يظهران للأعضاء، ويطّلع عليهما المشرف فقط لمنع الإساءة.</small><div class="by">Designed by <b>The Boss</b></div></div></div>
+<div class="app" id="app" hidden><header><div><b>فهمني</b> <span class="by">by The Boss</span><br><small id="sub"></small></div><button id="bk">نسخة احتياطية</button><button id="mem">الأعضاء</button><button id="out">خروج</button></header>
+<div id="st" class="row"><span id="stt"></span><button id="stb"></button></div><div id="list"></div>
+<footer><div id="rep" class="q" hidden><span id="rt"></span><button id="x">✕</button></div><div class="row" style="flex-wrap:nowrap"><textarea id="box" maxlength="2000" placeholder="اكتب سؤالك أو إجابتك هنا…"></textarea><button class="pri" id="send">إرسال</button></div><div class="err" id="serr"></div></footer></div>
 <script>
-const AV=Array.from('🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🐛🦋🐌🐞🐜🦗🦂🐢🐍🦎🦖🦕🐙🦑🦐🦞🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦛🦏🐪🐫🦒🦘🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🐈🐓🦃🦚🦜🦢🦩🐇🦝🦨🦡🦦🦥🐁🐀🦔🐉🌵🎄🌲🌳🌴🌱🌿🍀🎍🍁🍄🌷🌹🌺🌸🌼🌻🌞🌝🌜🌎🪐💫🌟✨⚡🔥🌈⛄🌊🍏🍎🍐🍊🍋🍌🍉🍇🍓🍈🍒🍑🥭🍍🥥🥝🍅🥑🥦🥒🌽🥕🥐🍞🥨🧀🥞🍕🍔🍟🌭🥪🌮🍩🍪🎂🧁🍫🍭⚽🏀🏈🎾🏐🎱🏓🥊🎯🎳🎮🎲🧩🎸🎹🎺🎻🥁🎨🎭🎤🎧🚀🛸🚁⛵🚂🚗🚲🏰🗽🎡🎢🎁🎈🔮🧸👑🎩🧢💎🔔📚🔭🔬🧭⏰💡🔑🧲🪁🤖👻👽🎃🦸🧙🧚🧜🧝🥷');
-function av(n,adm){const e=el('span','ic',adm?'⭐':AV[(n||0)%200]);e.style.background='hsl('+(n*47%360)+' 80% 90%)';return e}
+function av(n,g,adm){const e=el('span','ic');if(adm){e.textContent='⭐';return e}n=n||0;const f=g==='f';
+const sk=['#ffdbb5','#f1c27d','#d9a066','#a9714b'][n%4],h=['#2b1d16','#5a3620','#8a4b23','#111827','#c58a3d'][(n/4|0)%5],st=(n/20|0)%5,gl=(n/100|0)%2;
+const c=(x,y,r,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}"/>`,pa=(d,k)=>`<path d="${d}" fill="${k}"/>`,sc=`hsl(${n*83%360} 65% 52%)`;
+let back='',top='';
+if(f){back=[pa('M8 34V18a12 12 0 0124 0v16z',h),pa('M8 29V18a12 12 0 0124 0v11z',h),c(10,9,5,h)+c(30,9,5,h),pa('M27 10q13 4 7 22l-6-8z',h),pa('M7 37V18a13 13 0 0126 0v19z',sc)][st];
+top=st===4?`<path d="M11 21a9 10 0 0118 0" fill="none" stroke="${sc}" stroke-width="4"/>`:pa('M10 20q0-12 10-12t10 12q-6-1-9-7-3 6-11 7z',h)+(st<2?c(28,11,2.5,'#f472b6'):'')}
+else top=[pa('M10 18q0-11 10-11t10 11q-3-5-10-5t-10 5z',h),pa('M10 18l1-9 4 3 2-7 4 5 5-4 1 6 4 1-1 6q-10-8-20-1z',h),pa('M10 19q-1-13 11-12t9 12q-3-8-7-8-5 6-13 8z',h),c(13,11,4,h)+c(18,8,4.5,h)+c(24,9,4.5,h)+c(28,13,3.5,h),pa('M10 17q0-11 10-11t10 11z',sc)+pa('M26 15h10v3H26z',sc)][st];
+e.innerHTML=`<svg viewBox="0 0 40 40" width="100%" height="100%"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${n*47%360} 90% 92%)"/><stop offset="1" stop-color="hsl(${(n*47+40)%360} 75% 72%)"/></linearGradient></defs><rect width="40" height="40" fill="url(#g${n})"/>${back}${pa('M7 40q1-10 13-10t13 10z',sc)}${pa('M17 27h6v6q-3 2.500-6 0z',sk)}${c(10.3,22,2.2,sk)}${c(29.7,22,2.2,sk)}${c(20,21,10,sk)}<path d="M16.5 32.500L20 36l3.500-3.500" fill="none" stroke="#fff" stroke-width="1.2"/>${top}${c(16,21,1.5,'#1f2937')}${c(24,21,1.5,'#1f2937')}${c(16.5,20.5,.45,'#fff')}${c(24.5,20.5,.45,'#fff')}<path d="M14 18.200q2-1.200 4 0M22 18.200q2-1.200 4 0" fill="none" stroke="${h}" stroke-width=".8" stroke-linecap="round"/>${c(13.8,24.5,1.4,'#f8717155')}${c(26.2,24.5,1.4,'#f8717155')}<path d="M20 22v1.800h1" fill="none" stroke="#0003" stroke-width=".7"/><path d="M16 25q4 4 8 0" fill="none" stroke="#8b3a2f" stroke-width="1.4" stroke-linecap="round"/>${gl?'<g fill="none" stroke="#1f2937" stroke-width=".9"><circle cx="16" cy="21" r="3.2"/><circle cx="24" cy="21" r="3.2"/><path d="M19 21h2"/></g>':''}</svg>`;return e}
 let ready=false,inst=null,tok=null,isAdm=false,mode='new',reply=null,last='',data=null,members=false,timer;
 try{tok=localStorage.getItem('fh')}catch(e){}
 const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
-function form(m){mode=m;$('err').textContent='';$('name').hidden=m!=='new';$('phone').placeholder=m==='adm'?'اسم المستخدم':'رقم التليفون';$('phone').value='';$('pass').value='';
+function form(m){mode=m;$('err').textContent='';$('name').hidden=$('sex').hidden=m!=='new';$('gbtn').hidden=m==='adm';$('phone').placeholder=m==='adm'?'اسم المستخدم':m==='new'?'الإيميل':'الإيميل (أو رقمك القديم)';$('phone').value='';$('pass').value='';
 $('go').textContent=m==='new'?'إنشاء حساب':m==='adm'?'دخول المشرف':'دخول';$('sw').textContent=m==='new'?'عندي حساب — دخول':'حساب عضو جديد';$('adm').textContent=m==='adm'?'':'🔐 دخول المشرف';$('adm').hidden=m==='adm'}
 $('sw').onclick=()=>form(mode==='new'?'in':'new');$('adm').onclick=()=>form('adm');form('new');
 $('go').onclick=async()=>{const pw=$('pass').value;$('go').disabled=true;if(mode==='adm'&&'Notification' in window&&Notification.permission==='default')await Notification.requestPermission();
-const d=mode==='adm'?await rpc('ad_login',{p_user:$('phone').value.trim(),p_password:pw}):await rpc(mode==='new'?'fh_register':'fh_login',{p_phone:digits($('phone').value),p_password:pw,...(mode==='new'&&{p_name:$('name').value})});
+const v=$('phone').value.trim(),id=v.includes('@')?v.toLowerCase():digits(v);
+const d=mode==='adm'?await rpc('ad_login',{p_user:v,p_password:pw}):mode==='new'?await rpc('fh_register',{p_name:$('name').value,p_email:v,p_password:pw,p_gender:gender}):await rpc('fh_login',{p_phone:id,p_password:pw});
 $('go').disabled=false;if(d.error){$('err').textContent=d.error;return}tok=d.token;isAdm=mode==='adm';if(!isAdm)try{localStorage.setItem('fh',tok)}catch(e){}start()};
 async function logout(){try{const g=await navigator.serviceWorker.getRegistration();const x=g&&await g.pushManager.getSubscription();if(x)await x.unsubscribe()}catch(e){}if(!isAdm)try{localStorage.removeItem('fh')}catch(e){}location.reload()}
 $('out').onclick=logout;
@@ -62,24 +78,37 @@ function btn(t,c,ask,fn){const b=el('button',c,t);let armed=false;b.onclick=()=>
 async function act(a,id){const r=await rpc('ad_action',{p_token:tok,p_action:a,p_id:id});$('serr').textContent=r.error||'';load()}
 function tools(r,id,banned){r.append(btn(banned?'فك الحظر':'حظر','',true,()=>act('ban',id)),btn('حذف العضو نهائياً','del',true,()=>act('remove',id)))}
 function draw(force){if(!data)return;const L=$('list'),down=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;L.textContent='';
-if(isAdm&&members){for(const u of data.members){const c=el('div','m'),r=el('div','row');const h=el('div','who',u.name+(u.banned?' (محظور)':''));h.prepend(av(u.av));c.append(h,el('div','',u.phone));tools(r,u.id,u.banned);c.append(r);L.append(c)}if(!data.members.length)L.append(el('p','mu','مفيش أعضاء لسه'));return}
-if(!data.messages.length)L.append(el('p','mu','ابدأ بأول سؤال 👋'));
+if(isAdm&&members){for(const u of data.members){const c=el('div','m'),r=el('div','row');const h=el('div','who',u.name+(u.banned?' (محظور)':''));h.prepend(av(u.av,u.g));c.append(h,el('div','',u.phone));tools(r,u.id,u.banned);c.append(r);L.append(c)}if(!data.members.length)L.append(el('p','mu','مفيش أعضاء لسه'));return}
+if(!data.messages.length)L.append(el('p','mu','كن أول من يسأل 👋'));
+if(data.more&&!isAdm)L.append(btn('عرض الرسائل الأقدم','',false,()=>load(true)));
 for(const m of data.messages){const b=el('div','m'+(m.mine?' me':'')+(m.admin?' adm':''));
-const who=el('div','who',m.admin?'المشرف ⭐':isAdm?m.name+' • '+m.phone+(m.banned?' (محظور)':''):m.mine?'أنت':'عضو مجهول');who.prepend(av(m.av,m.admin));b.append(who);
+const who=el('div','who',m.admin?'المشرف ⭐':isAdm?m.name+' • '+m.phone+(m.banned?' (محظور)':''):m.mine?'أنت':'عضو مجهول');who.prepend(av(m.av,m.g,m.admin));b.append(who);
 if(m.quote)b.append(el('div','q',m.quote));b.append(el('div','',m.body),el('div','t',when(m.created_at)));
 const r=el('div','row');r.append(btn('رد','',false,()=>setReply(m)));
 if(isAdm){r.append(btn('مسح','del',true,()=>act('delete',m.id)));if(!m.admin)tools(r,m.member_id,m.banned)}
 b.append(r);L.append(b)}
 if(down)L.scrollTop=L.scrollHeight}
-async function load(){clearTimeout(timer);if(!ready)return;const d=await rpc(isAdm?'ad_data':'fh_messages',{p_token:tok});
+let rev=-1,busy=false;
+async function load(older){clearTimeout(timer);if(!ready||busy)return;busy=true;
+if(last===''){data=null;rev=-1;last='x'}
+const m=data&&data.messages||[],q={p_token:tok,p_rev:rev};
+if(!isAdm&&m.length){q.p_after=m[m.length-1].id;q.p_from=m[0].id;if(older===true)q.p_before=m[0].id}
+const d=document.hidden?{same:true}:await rpc(isAdm?'ad_data':'fh_messages',q);busy=false;
 if(d.error==='auth')return logout();
-if(d.messages){const s=JSON.stringify(d);if(s!==last){const first=!last;last=s;data=d;draw(first)}}
-clearTimeout(timer);timer=setTimeout(load,3000)}
+if(d.messages){const first=!data;
+if(!isAdm){$('pick').hidden=!!d.gender;
+if(q.p_before){data.more=d.messages.length===80;d.messages=d.messages.concat(m)}
+else if(data){const keep=new Set(d.ids),got=new Set(d.messages.map(x=>x.id));d.messages=m.filter(x=>keep.has(x.id)&&!got.has(x.id)).concat(d.messages);d.more=data.more}
+else d.more=d.messages.length===80}
+rev=d.rev;data=d;draw(first)}
+clearTimeout(timer);timer=setTimeout(load,4000)}
+$('bk').onclick=async()=>{const d=await rpc('ad_export',{p_token:tok});if(d.error){$('serr').textContent=d.error;return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='fahamni-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
 async function send(){const v=$('box').value.trim();if(!v||$('send').disabled)return;$('send').disabled=true;
 const d=await rpc(isAdm?'ad_send':'fh_send',{p_token:tok,p_body:v,p_reply:reply});$('send').disabled=false;$('serr').textContent=d.error&&d.error!=='auth'?d.error:'';
-if(!d.error){$('box').value='';setReply(null);last=''}load()}
+if(!d.error){$('box').value='';setReply(null)}load()}
 $('send').onclick=send;$('box').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
-function start(){$('auth').hidden=true;$('app').hidden=false;$('mem').hidden=!isAdm;$('sub').textContent=isAdm?'وضع المشرف':'جروب المذاكرة • أسئلة الدراسة فقط';push()}
+function start(){$('auth').hidden=true;$('app').hidden=false;$('mem').hidden=$('bk').hidden=!isAdm;$('sub').textContent=isAdm?'وضع المشرف':'مجموعة المذاكرة • أسئلة الدراسة فقط';push()}
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -88,21 +117,36 @@ function gate(msg,ask){ready=false;clearTimeout(timer);$('gate').hidden=false;$(
 function open_(){$('gate').hidden=true;if(!ready){ready=true;load()}}
 async function push(){
 const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-if(!ok||Notification.permission!=='granted'){if(isAdm)return open_();
+if(!ok||Notification.permission!=='granted'){if(isAdm){st(false);return open_()}
 if(ios&&!app)return gate('على الآيفون: افتح الموقع في Safari، اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية"، وافتح فهمني من الأيقونة.');
 if(!ok)return gate('المتصفح ده مش بيدعم الإشعارات. افتح الموقع في Chrome (مش من جوه واتساب أو فيسبوك).');
-return gate(Notification.permission==='denied'?'الإشعارات مقفولة. افتحها من إعدادات الموقع (علامة القفل جنب اللينك) أو إعدادات التطبيق، وبعدين حدّث الصفحة.':'لازم تفعّل الإشعارات عشان تدخل الجروب.',Notification.permission!=='denied')}
+return gate(Notification.permission==='denied'?'الإشعارات مقفولة. افتحها من إعدادات الموقع (علامة القفل جنب اللينك) أو إعدادات التطبيق، وبعدين حدّث الصفحة.':'الخطوة 2: شغّل الإشعارات عشان تدخل الجروب.',Notification.permission!=='denied')}
 try{await navigator.serviceWorker.register('sw.js');const g=await navigator.serviceWorker.ready;
 const x=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key('BNRxdAp9vigsJ3Zi6kC5pcr_tN-UvTO9qghZr9lbSyVRrL_bZEk_Pbo5TIKMtIf7KkmuMEo13rT_Z74OahK6Tng')});
-const d=await rpc('fh_subscribe',{p_token:tok,p_sub:x.toJSON(),p_admin:isAdm});if(d.error==='auth')return logout();if(d.error)throw 1;open_()}
-catch(e){if(isAdm)return open_();gate('تعذّر تفعيل الإشعارات، تأكد من النت وحاول تاني.',true)}}
+const d=await rpc('fh_subscribe',{p_token:tok,p_sub:x.toJSON(),p_admin:isAdm});if(d.error==='auth')return logout();if(d.error)throw Error(d.error);sub=x.endpoint;st(true);open_()}
+catch(e){if(isAdm){st(false);return open_()}gate('تعذّر تفعيل الإشعارات: '+e.message,true)}}
 $('gb').onclick=async()=>{await Notification.requestPermission();push()};
 $('go2').onclick=logout;
-function showInst(){$('inst').hidden=app||!inst;$('gi').hidden=!inst}
-showInst();
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;showInst()});
-$('ib').onclick=$('gi').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice;inst=null;showInst()};
-addEventListener('appinstalled',()=>{inst=null;showInst()});
+const inApp=/FBAN|FBAV|Instagram|; wv\)|WhatsApp/i.test(navigator.userAgent);
+let done=false;try{done=localStorage.getItem('fhi')==='1'}catch(e){}
+function enter(){try{localStorage.setItem('fhi','1')}catch(e){}$('setup').hidden=true}
+$('setup').hidden=app||done;
+if(inApp){$('sm').textContent='افتح اللينك ده في Chrome (أندرويد) أو Safari (آيفون) عشان تقدر تنزّل التطبيق.';$('ib').hidden=$('skip').hidden=true}
+else if(ios){$('sm').textContent='الخطوة 1: اضغط زر المشاركة ⬆️ في Safari، ثم "إضافة إلى الشاشة الرئيسية"، وافتح فهمني من الأيقونة.';$('ib').hidden=$('skip').hidden=true}
+$('skip').onclick=enter;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(!app){$('setup').hidden=false;$('sm').textContent='الخطوة 1: نزّل التطبيق على تليفونك'}});
+$('ib').onclick=async()=>{if(!inst){$('sm').textContent='من قائمة المتصفح (⋮) اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".';return}inst.prompt();const c=await inst.userChoice;inst=null;if(c.outcome==='accepted')enter()};
+addEventListener('appinstalled',enter);
+let sub=null;
+function st(on){$('st').className='row'+(on?' on':'');$('stt').textContent=on?'🔔 الإشعارات شغالة ✅':'🔕 الإشعارات مقفولة ❌';$('stb').textContent=on?'جرّب إشعار':'شغّل الإشعارات'}
+$('stb').onclick=async()=>{if($('st').classList.contains('on')){const d=await rpc('fh_test',{p_token:tok,p_endpoint:sub,p_admin:isAdm});$('stt').textContent=d.error||'اتبعت، المفروض يوصلك خلال ثواني';return}
+if(!('Notification' in window)){$('stt').textContent='المتصفح ده مش بيدعم الإشعارات';return}
+if(await Notification.requestPermission()==='denied'){$('stt').textContent='مقفولة من إعدادات التليفون، افتحها من هناك';return}push()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden&&!isAdm&&(!('Notification' in window)||Notification.permission!=='granted'))push()});
+let gender=null;
+document.querySelectorAll('.sex button').forEach(b=>b.onclick=async()=>{gender=b.dataset.g;if(b.closest('#pick')){await rpc('fh_gender',{p_token:tok,p_gender:gender});$('pick').hidden=true;last='';load();return}document.querySelectorAll('#sex button').forEach(x=>x.classList.toggle('sel',x===b))});
+rpc('fh_config',{}).then(c=>{if(!c.google)return;const j=document.createElement('script');j.src='https://accounts.google.com/gsi/client';
+j.onload=()=>{google.accounts.id.initialize({client_id:c.google,callback:async r=>{const x=await fetch(U.replace('/rest/v1/rpc/','/functions/v1/google'),{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(q=>q.json()).catch(()=>({error:'مفيش اتصال'}));if(x.error){$('err').textContent=x.error;return}tok=x.token;isAdm=false;try{localStorage.setItem('fh',tok)}catch(e){}start()}});
+google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:280})};document.head.append(j)});
 if(tok)start();
 </script></body></html>
