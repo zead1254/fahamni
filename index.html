@@ -1,14 +1,14 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}:root{--bg:#0b1411;--pan:#12201b;--in:#1b2d26;--me:#0f4d3c;--tx:#eef5f1;--mu:#8ea79c;--gold:#d8b975}
+*{box-sizing:border-box;margin:0}:root{--bg:#fff;--pan:#fff;--in:#f0f5fc;--tx:#14233b;--mu:#64748b;--bl:#1565d8;--or:#f57c1f}
 html,body{height:100%}body{font:15px/1.7 Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
-input,textarea,button{font:inherit;color:inherit;border:0;border-radius:14px;outline-color:var(--gold)}
+input,textarea,button{font:inherit;color:inherit;border:0;border-radius:14px;outline-color:var(--or)}
 input,textarea{background:var(--in);padding:11px 14px;width:100%}button{cursor:pointer;background:var(--in);padding:8px 16px}
-.gold{background:linear-gradient(135deg,#efd9a0,#b8924a);color:#1b1506;font-weight:800}[hidden]{display:none!important}
-.card{max-width:370px;margin:auto;background:var(--pan);padding:28px;border-radius:24px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px #0008;border:1px solid #d8b97533}
-.center{min-height:100%;display:flex;padding:16px}h1{color:var(--gold);font-size:32px}small,.mu{color:var(--mu);font-size:12px}.err{color:#ff9b91;font-size:13px}
-header{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--pan);border-bottom:1px solid #d8b97533}header div{flex:1;line-height:1.4}header b{color:var(--gold)}
+.pri{background:linear-gradient(135deg,#ff9a3d,#f06a0a);color:#fff;font-weight:800}[hidden]{display:none!important}
+.card{max-width:370px;margin:auto;background:var(--pan);padding:28px;border-radius:24px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px #1565d81f;border:1px solid #1565d826}
+.center{min-height:100%;display:flex;padding:16px}h1{color:var(--bl);font-size:32px}small,.mu{color:var(--mu);font-size:12px}.err{color:#c62828;font-size:13px}
+header{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--pan);border-bottom:1px solid #1565d826}header div{flex:1;line-height:1.4}header{background:var(--bl)!important;color:#fff}header small{color:#dbe9ff}header button{background:#fff;color:var(--bl);font-weight:600}
 </style>
 <script>
 const U='https://tkyjvhqowaulwnodqleu.supabase.co/rest/v1/rpc/',K='sb_publishable_FF7cG81CrRNEnBoytkzKAw_KizYb1xo';
@@ -19,52 +19,60 @@ const when=s=>new Date(s).toLocaleString('ar-EG',{day:'numeric',month:'short',ho
 </script>
 <title>فهمني</title><style>
 .app{height:100%;max-width:820px;margin:auto;display:flex;flex-direction:column}
-.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px}
-#list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(#d8b97514 1px,transparent 1px) 0 0/22px 22px}
-.m{max-width:80%;align-self:flex-end;background:var(--in);padding:8px 12px;border-radius:16px 4px 16px 16px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.me{align-self:flex-start;background:var(--me);border-radius:4px 16px 16px 16px}
-.q{border-right:3px solid var(--gold);background:#0004;border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mu);margin-bottom:4px}
-.who{font-size:11px;color:var(--gold);font-weight:600}.t{font-size:10px;color:var(--mu);text-align:left}
-footer{padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--pan)}footer .row{display:flex;gap:8px}textarea{resize:none;height:48px}
-#rep{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+#list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#f6f9fe radial-gradient(#1565d81a 1px,transparent 1px) 0 0/22px 22px}
+.m{max-width:82%;align-self:flex-end;background:#fff;box-shadow:0 1px 4px #14233b1a;padding:8px 12px;border-radius:16px 4px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-start;background:#dcebff;border-radius:4px 16px 16px 16px}.m.adm{border:2px solid var(--or)}
+.q{border-right:3px solid var(--or);background:#fff3e8;border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mu)}
+.who{font-size:12px;color:var(--or);font-weight:800}.t{font-size:10px;color:var(--mu);text-align:left}
+.row{display:flex;gap:6px;flex-wrap:wrap}.m button{font-size:11px;padding:2px 10px;background:#fff;border:1px solid #1565d840;color:var(--bl)}.m button.del,.del{color:#c62828}
+footer{padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#fff}textarea{resize:none;height:48px}#rep{display:flex;justify-content:space-between;margin-bottom:8px}
+.link{background:none;color:var(--bl);font-size:13px}
 </style></head><body>
-<div class="center" id="auth"><div class="card">
-<h1>فهمني</h1><p class="mu">اسأل وجاوب مع زمايلك من غير ما حد من الأعضاء يعرفك</p>
-<input id="name" placeholder="الاسم (مش هيظهر للأعضاء)" autocomplete="name">
-<input id="phone" placeholder="رقم التليفون" inputmode="tel" dir="ltr">
+<div class="center" id="auth"><div class="card"><h1>فهم<span style="color:var(--or)">ني</span></h1><p class="mu" id="hint">اسأل وجاوب مع زمايلك من غير ما حد من الأعضاء يعرفك</p>
+<input id="name" placeholder="الاسم (مش هيظهر للأعضاء)">
+<input id="phone" placeholder="رقم التليفون" dir="ltr">
 <input id="pass" type="password" placeholder="كلمة السر (6 على الأقل)" dir="ltr">
-<button class="gold" id="go">إنشاء حساب</button><button id="sw">عندي حساب — دخول</button>
-<div class="err" id="err"></div>
-<small>الأعضاء مش بيشوفوا اسمك ولا رقمك. المشرف بس يقدر يعرف صاحب الرسالة لمنع الإساءة.</small>
-</div></div>
-<div class="app" id="app" hidden>
-<header><span class="av gold">ف</span><div><b>فهمني</b><br><small>جروب المذاكرة • أسئلة الدراسة فقط</small></div><button id="out">خروج</button></header>
+<button class="pri" id="go"></button><button id="sw"></button><button class="link" id="adm"></button><div class="err" id="err"></div>
+<small>الأعضاء مش بيشوفوا اسمك ولا رقمك. المشرف بس يقدر يعرف صاحب الرسالة لمنع الإساءة.</small></div></div>
+<div class="app" id="app" hidden><header><div><b>فهمني</b><br><small id="sub"></small></div><button id="mem">الأعضاء</button><button id="out">خروج</button></header>
 <div id="list"></div>
-<footer><div id="rep" class="q" hidden><span id="rt"></span><button id="x">✕</button></div><div class="row"><textarea id="box" maxlength="2000" placeholder="اكتب سؤالك أو إجابتك…"></textarea><button class="gold" id="send">إرسال</button></div><div class="err" id="serr"></div></footer>
-</div>
+<footer><div id="rep" class="q" hidden><span id="rt"></span><button id="x">✕</button></div><div class="row" style="flex-wrap:nowrap"><textarea id="box" maxlength="2000" placeholder="اكتب سؤالك أو إجابتك…"></textarea><button class="pri" id="send">إرسال</button></div><div class="err" id="serr"></div></footer></div>
 <script>
-let tok=null,login=false,reply=null,last='',timer;
+let tok=null,isAdm=false,mode='new',reply=null,last='',data=null,members=false,timer;
 try{tok=localStorage.getItem('fh')}catch(e){}
 const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
-$('sw').onclick=()=>{login=!login;$('name').hidden=login;$('go').textContent=login?'دخول':'إنشاء حساب';$('sw').textContent=login?'حساب جديد':'عندي حساب — دخول';$('err').textContent=''};
-$('go').onclick=async()=>{const a={p_phone:digits($('phone').value),p_password:$('pass').value};if(!login)a.p_name=$('name').value;
-$('go').disabled=true;const d=await rpc(login?'fh_login':'fh_register',a);$('go').disabled=false;
-if(d.error){$('err').textContent=d.error;return}tok=d.token;try{localStorage.setItem('fh',tok)}catch(e){}start()};
-function logout(){tok=null;clearTimeout(timer);try{localStorage.removeItem('fh')}catch(e){}$('app').hidden=true;$('auth').hidden=false;$('list').textContent='';last=''}
+function form(m){mode=m;$('err').textContent='';$('name').hidden=m!=='new';$('phone').placeholder=m==='adm'?'اسم المستخدم':'رقم التليفون';$('phone').value='';$('pass').value='';
+$('go').textContent=m==='new'?'إنشاء حساب':m==='adm'?'دخول المشرف':'دخول';$('sw').textContent=m==='new'?'عندي حساب — دخول':'حساب عضو جديد';$('adm').textContent=m==='adm'?'':'🔐 دخول المشرف';$('adm').hidden=m==='adm'}
+$('sw').onclick=()=>form(mode==='new'?'in':'new');$('adm').onclick=()=>form('adm');form('new');
+$('go').onclick=async()=>{const pw=$('pass').value;$('go').disabled=true;
+const d=mode==='adm'?await rpc('ad_login',{p_user:$('phone').value.trim(),p_password:pw}):await rpc(mode==='new'?'fh_register':'fh_login',{p_phone:digits($('phone').value),p_password:pw,...(mode==='new'&&{p_name:$('name').value})});
+$('go').disabled=false;if(d.error){$('err').textContent=d.error;return}tok=d.token;isAdm=mode==='adm';if(!isAdm)try{localStorage.setItem('fh',tok)}catch(e){}start()};
+function logout(){if(!isAdm)try{localStorage.removeItem('fh')}catch(e){}location.reload()}
 $('out').onclick=logout;
+$('mem').onclick=()=>{members=!members;$('mem').textContent=members?'الشات':'الأعضاء';draw(true)};
 function setReply(m){reply=m?m.id:null;$('rep').hidden=!m;if(m){$('rt').textContent=m.body.slice(0,90);$('box').focus()}}
 $('x').onclick=()=>setReply(null);
-async function load(){clearTimeout(timer);const t=tok;if(!t)return;const d=await rpc('fh_messages',{p_token:t});if(t!==tok)return;
-if(d.error==='auth'){logout();$('err').textContent='سجّل دخول تاني';return}
-if(d.messages){const s=JSON.stringify(d.messages);if(s!==last){const L=$('list'),down=!last||L.scrollHeight-L.scrollTop-L.clientHeight<80;last=s;L.textContent='';
-if(!d.messages.length)L.append(el('p','mu','ابدأ بأول سؤال 👋'));
-for(const m of d.messages){const b=el('div','m'+(m.mine?' me':''));b.append(el('div','who',m.mine?'أنت':'عضو مجهول'));if(m.quote)b.append(el('div','q',m.quote));b.append(el('div','',m.body),el('div','t',when(m.created_at)));b.title='اضغط للرد';b.onclick=()=>setReply(m);L.append(b)}
-if(down)L.scrollTop=L.scrollHeight}}
+function btn(t,c,ask,fn){const b=el('button',c,t);let armed=false;b.onclick=()=>{if(!ask||armed)return fn();armed=true;b.textContent='اضغط تاني للتأكيد';setTimeout(()=>{armed=false;b.textContent=t},3000)};return b}
+async function act(a,id){const r=await rpc('ad_action',{p_token:tok,p_action:a,p_id:id});$('serr').textContent=r.error||'';load()}
+function tools(r,id,banned){r.append(btn(banned?'فك الحظر':'حظر','',true,()=>act('ban',id)),btn('حذف العضو نهائياً','del',true,()=>act('remove',id)))}
+function draw(force){if(!data)return;const L=$('list'),down=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;L.textContent='';
+if(isAdm&&members){for(const u of data.members){const c=el('div','m'),r=el('div','row');c.append(el('div','who',u.name+(u.banned?' (محظور)':'')),el('div','',u.phone));tools(r,u.id,u.banned);c.append(r);L.append(c)}if(!data.members.length)L.append(el('p','mu','مفيش أعضاء لسه'));return}
+if(!data.messages.length)L.append(el('p','mu','ابدأ بأول سؤال 👋'));
+for(const m of data.messages){const b=el('div','m'+(m.mine?' me':'')+(m.admin?' adm':''));
+b.append(el('div','who',m.admin?'المشرف ⭐':isAdm?m.name+' • '+m.phone+(m.banned?' (محظور)':''):m.mine?'أنت':'عضو مجهول'));
+if(m.quote)b.append(el('div','q',m.quote));b.append(el('div','',m.body),el('div','t',when(m.created_at)));
+const r=el('div','row');r.append(btn('رد','',false,()=>setReply(m)));
+if(isAdm){r.append(btn('مسح','del',true,()=>act('delete',m.id)));if(!m.admin)tools(r,m.member_id,m.banned)}
+b.append(r);L.append(b)}
+if(down)L.scrollTop=L.scrollHeight}
+async function load(){clearTimeout(timer);const d=await rpc(isAdm?'ad_data':'fh_messages',{p_token:tok});
+if(d.error==='auth')return logout();
+if(d.messages){const s=JSON.stringify(d);if(s!==last){const first=!last;last=s;data=d;draw(first)}}
 clearTimeout(timer);timer=setTimeout(load,3000)}
 async function send(){const v=$('box').value.trim();if(!v||$('send').disabled)return;$('send').disabled=true;
-const d=await rpc('fh_send',{p_token:tok,p_body:v,p_reply:reply});$('send').disabled=false;$('serr').textContent=d.error&&d.error!=='auth'?d.error:'';
-if(!d.error){$('box').value='';setReply(null);last='';}load()}
+const d=await rpc(isAdm?'ad_send':'fh_send',{p_token:tok,p_body:v,p_reply:reply});$('send').disabled=false;$('serr').textContent=d.error&&d.error!=='auth'?d.error:'';
+if(!d.error){$('box').value='';setReply(null);last=''}load()}
 $('send').onclick=send;$('box').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
-function start(){$('auth').hidden=true;$('app').hidden=false;$('pass').value='';load()}
+function start(){$('auth').hidden=true;$('app').hidden=false;$('mem').hidden=!isAdm;$('sub').textContent=isAdm?'وضع المشرف':'جروب المذاكرة • أسئلة الدراسة فقط';load()}
 if(tok)start();
 </script></body></html>
